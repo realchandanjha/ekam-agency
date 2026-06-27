@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   EKAM — design tokens
+   Dark, premium SaaS. Electric-blue → purple accents, glass, ambient glow.
+---------------------------------------------------------------------------- */
+@theme {
+  /* Surfaces */
+  --color-ink: #07070b;
+  --color-ink-raised: #0d0d14;
+  --color-ink-elevated: #14141f;
+
+  /* Text */
+  --color-frost: #f3f4f8;
+  --color-mist: #9aa0b2;
+
+  /* Accents */
+  --color-volt: #4f7bff;   /* electric blue */
+  --color-volt-soft: #6e8cff;
+  --color-plasma: #a855f7; /* purple */
+  --color-plasma-soft: #c084fc;
+
+  /* Fonts (mapped to next/font CSS variables) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: color-mix(in oklab, var(--color-frost) 9%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem; /* offset for sticky navbar on anchor jumps */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-frost);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-volt) 35%, transparent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt-soft);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Dark, slim scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink); }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-frost) 12%, transparent);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--color-frost) 20%, transparent);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Utility primitives
+---------------------------------------------------------------------------- */
+@layer utilities {
+  /* Gradient text */
+  .text-gradient {
+    background-image: linear-gradient(110deg, var(--color-frost) 0%, var(--color-frost) 40%, var(--color-volt-soft) 70%, var(--color-plasma-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-accent {
+    background-image: linear-gradient(110deg, var(--color-volt) 0%, var(--color-plasma) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline gradient border via mask */
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--color-volt) 60%, transparent), transparent 40%, color-mix(in oklab, var(--color-plasma) 55%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Subtle background grid */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-frost) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-frost) 4%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--color-frost) 3%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Keyframes / ambient motion
+---------------------------------------------------------------------------- */
+@keyframes ekam-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes ekam-pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes ekam-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ekam-shimmer {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+@keyframes ekam-drift {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  33% { transform: translate3d(4%, -3%, 0) scale(1.06); }
+  66% { transform: translate3d(-3%, 3%, 0) scale(0.97); }
+}
+
+.animate-float { animation: ekam-float 6s var(--ease-out-expo) infinite; }
+.animate-drift { animation: ekam-drift 22s ease-in-out infinite; }
+
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--color-volt) 60%, transparent);
+  animation: ekam-pulse-ring 3s ease-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ekam-marquee 38s linear infinite;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.shimmer-line {
+  background: linear-gradient(110deg, transparent 20%, color-mix(in oklab, var(--color-volt-soft) 90%, transparent) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: ekam-shimmer 2.4s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float, .animate-drift, .pulse-ring, .marquee-track, .shimmer-line {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Range slider (ROI calculator)
+---------------------------------------------------------------------------- */
+.ekam-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+.ekam-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--color-volt);
+  box-shadow: 0 4px 14px -2px rgba(79, 123, 255, 0.7);
+  transition: transform 0.15s var(--ease-out-expo);
+}
+.ekam-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.ekam-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--color-volt);
+  box-shadow: 0 4px 14px -2px rgba(79, 123, 255, 0.7);
+  cursor: pointer;
+}
+.ekam-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+}
