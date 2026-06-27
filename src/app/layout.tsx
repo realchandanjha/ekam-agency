@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/footer";
 import { FloatingBookButton } from "@/components/layout/floating-book-button";
 import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { CookieBanner } from "@/components/layout/cookie-banner";
+import { Analytics } from "@vercel/analytics/next";
 
 const TITLE = "EKAM — AI Automation for Real Estate | Qualify, Follow Up & Book 24/7";
 const DESCRIPTION =
@@ -115,6 +116,7 @@ export default function RootLayout({
         <FloatingBookButton />
         <MobileCtaBar />
         <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );
